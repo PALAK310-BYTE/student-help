@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Student Help — a platform for notes, guidance, and chatbot support for students." />
+  <title>Student Help</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* ── Reset & Base ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #0f1117;
+      --surface:   #1a1d27;
+      --border:    #2a2d3e;
+      --accent:    #6c63ff;
+      --accent-2:  #a78bfa;
+      --text:      #e8eaf6;
+      --muted:     #9094b0;
+      --radius:    14px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ── Header ── */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2rem;
+      height: 64px;
+      background: rgba(26, 29, 39, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .logo-icon {
+      width: 34px;
+      height: 34px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      border-radius: 9px;
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+    }
+
+    .logo-text {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.02em;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+      position: relative;
+      padding-bottom: 3px;
+      transition: color 0.2s;
+    }
+
+    nav a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--accent);
+      border-radius: 2px;
+      transition: width 0.25s ease;
+    }
+
+    nav a:hover { color: var(--text); }
+    nav a:hover::after { width: 100%; }
+
+    /* ── Hero / Main ── */
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 6rem 1.5rem 5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Subtle radial glow behind hero */
+    main::before {
+      content: '';
+      position: absolute;
+      top: -120px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 700px;
+      height: 700px;
+      background: radial-gradient(ellipse at center, rgba(108,99,255,0.18) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(108,99,255,0.15);
+      border: 1px solid rgba(108,99,255,0.35);
+      color: var(--accent-2);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 1.6rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-size: clamp(2.2rem, 5vw, 3.6rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      background: linear-gradient(135deg, #ffffff 30%, var(--accent-2) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      max-width: 680px;
+      margin-bottom: 1.25rem;
+    }
+
+    .description {
+      font-size: 1.05rem;
+      color: var(--muted);
+      max-width: 480px;
+      line-height: 1.7;
+      margin-bottom: 2.5rem;
+    }
+
+    /* ── CTA Button ── */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(135deg, #f59e0b, #fbbf24);
+      color: #1a1200;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      padding: 16px 36px;
+      border: none;
+      border-radius: var(--radius);
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: 0 4px 28px rgba(245,158,11,0.45);
+      transition: transform 0.2s, box-shadow 0.2s, filter 0.2s;
+      position: relative;
+      overflow: hidden;
+      letter-spacing: 0.01em;
+    }
+
+    .btn-primary::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,0.18), transparent);
+      border-radius: inherit;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 10px 36px rgba(245,158,11,0.6);
+      filter: brightness(1.06);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0) scale(1);
+      box-shadow: 0 4px 16px rgba(245,158,11,0.35);
+    }
+
+    /* ── Feature Cards ── */
+    .cards {
+      display: flex;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 4.5rem;
+      max-width: 900px;
+      width: 100%;
+      position: relative;
+      z-index: 1;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.6rem 1.8rem;
+      flex: 1;
+      min-width: 220px;
+      max-width: 270px;
+      text-align: left;
+      transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
+    }
+
+    .card:hover {
+      border-color: rgba(108,99,255,0.5);
+      transform: translateY(-5px);
+      box-shadow: 0 12px 36px rgba(0,0,0,0.35);
+    }
+
+    .card-icon {
+      font-size: 1.8rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .card h3 {
+      font-size: 0.98rem;
+      font-weight: 700;
+      margin-bottom: 0.45rem;
+    }
+
+    .card p {
+      font-size: 0.83rem;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    /* ── Footer ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem 2rem;
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+      letter-spacing: 0.02em;
+    }
+
+    /* ── Section Shared ── */
+    .section {
+      padding: 5rem 2rem;
+      max-width: 1060px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .section-title {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #ffffff 30%, var(--accent-2) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 0.6rem;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 2.8rem;
+      line-height: 1.6;
+    }
+
+    /* ── Notes Section ── */
+    #notes { border-top: 1px solid var(--border); }
+
+    .notes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.3rem;
+    }
+
+    .note-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.6rem 1.8rem;
+      transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
+      cursor: default;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .note-card:hover {
+      border-color: rgba(108,99,255,0.55);
+      transform: translateY(-5px);
+      box-shadow: 0 12px 36px rgba(0,0,0,0.3);
+    }
+
+    .note-icon {
+      font-size: 2rem;
+      margin-bottom: 0.9rem;
+      line-height: 1;
+    }
+
+    .note-tag {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 0.8rem;
+      width: fit-content;
+    }
+
+    .tag-dsa   { background: rgba(108,99,255,0.2); color: #a78bfa; }
+    .tag-net   { background: rgba(34,197,94,0.15); color: #4ade80; }
+    .tag-dbms  { background: rgba(251,146,60,0.15); color: #fb923c; }
+    .tag-os    { background: rgba(56,189,248,0.15); color: #38bdf8; }
+
+    .note-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 0.5rem; }
+    .note-card p  { font-size: 0.83rem; color: var(--muted); line-height: 1.65; }
+
+    /* ── Contact Section ── */
+    #contact { border-top: 1px solid var(--border); }
+
+    .contact-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2.8rem 2.4rem;
+      max-width: 580px;
+      margin: 0 auto;
+      transition: box-shadow 0.3s;
+    }
+
+    .contact-wrap:hover {
+      box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .form-group label {
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .form-group input,
+    .form-group textarea {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.92rem;
+      padding: 12px 16px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      resize: none;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(108,99,255,0.15);
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(135deg, var(--accent), #8b83ff);
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.97rem;
+      font-weight: 700;
+      border: none;
+      border-radius: var(--radius);
+      cursor: pointer;
+      box-shadow: 0 4px 20px rgba(108,99,255,0.35);
+      transition: transform 0.2s, box-shadow 0.2s, filter 0.2s;
+      letter-spacing: 0.01em;
+    }
+
+    .btn-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 32px rgba(108,99,255,0.55);
+      filter: brightness(1.1);
+    }
+
+    .btn-submit:active {
+      transform: translateY(0);
+    }
+
+    /* ── Chatbot Popup ── */
+    .chat-fab {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), #8b83ff);
+      color: #fff;
+      font-size: 1.5rem;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 6px 28px rgba(108,99,255,0.5);
+      display: grid;
+      place-items: center;
+      z-index: 999;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .chat-fab:hover {
+      transform: scale(1.1);
+      box-shadow: 0 10px 36px rgba(108,99,255,0.6);
+    }
+
+    .chat-window {
+      position: fixed;
+      bottom: 100px;
+      right: 28px;
+      width: 340px;
+      max-height: 460px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      z-index: 998;
+      box-shadow: 0 16px 48px rgba(0,0,0,0.5);
+      transform: scale(0.9) translateY(20px);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+
+    .chat-window.open {
+      transform: scale(1) translateY(0);
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .chat-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 1.2rem;
+      background: linear-gradient(135deg, var(--accent), #8b83ff);
+      color: #fff;
+    }
+
+    .chat-header span { font-size: 0.9rem; font-weight: 700; }
+
+    .chat-close {
+      background: none;
+      border: none;
+      color: #fff;
+      font-size: 1.1rem;
+      cursor: pointer;
+      line-height: 1;
+      opacity: 0.85;
+      transition: opacity 0.2s;
+    }
+    .chat-close:hover { opacity: 1; }
+
+    .chat-body {
+      flex: 1;
+      padding: 1.2rem;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .chat-msg {
+      background: rgba(108,99,255,0.12);
+      border: 1px solid rgba(108,99,255,0.2);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 0.83rem;
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .chat-input-row {
+      display: flex;
+      gap: 0.5rem;
+      padding: 0.9rem 1rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .chat-input-row input {
+      flex: 1;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.85rem;
+      padding: 9px 12px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .chat-input-row input:focus { border-color: var(--accent); }
+
+    .chat-send {
+      background: var(--accent);
+      border: none;
+      color: #fff;
+      border-radius: 10px;
+      padding: 0 14px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: filter 0.2s;
+    }
+    .chat-send:hover { filter: brightness(1.15); }
+
+    /* ── Responsive ── */
+    @media (max-width: 768px) {
+      header { padding: 0 1.2rem; }
+      .section { padding: 3.5rem 1.2rem; }
+      main { padding: 4rem 1.2rem 3.5rem; }
+    }
+
+    @media (max-width: 600px) {
+      nav { display: none; }
+      .cards { flex-direction: column; align-items: stretch; }
+      .card { max-width: 100%; min-width: unset; }
+      .notes-grid { grid-template-columns: 1fr; }
+      .contact-wrap { padding: 1.8rem 1.2rem; }
+      .chat-window { width: calc(100vw - 2rem); right: 1rem; bottom: 90px; }
+      .chat-fab { bottom: 20px; right: 20px; width: 52px; height: 52px; font-size: 1.3rem; }
+      h1 { font-size: clamp(1.9rem, 8vw, 3rem); }
+      .description { font-size: 0.95rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── Header ── -->
+  <header>
+    <a class="logo" href="#">
+      <span class="logo-icon">🎓</span>
+      <span class="logo-text">Student Help</span>
+    </a>
+    <nav>
+      <a href="#top" id="nav-home-btn">Home</a>
+      <a href="#notes">Notes</a>
+      <a href="#contact">Contact</a>
+      <a href="#" id="nav-chatbot-btn">Chatbot</a>
+    </nav>
+  </header>
+
+  <!-- ── Main / Hero ── -->
+  <main id="top">
+    <span class="badge">✨ Free for all students</span>
+
+    <h1>Welcome to Student Help</h1>
+
+    <p class="description">
+      This platform helps students with notes, guidance, and chatbot support.
+    </p>
+
+    <a href="#" class="btn-primary" id="ask-chatbot-btn">
+      💬 Ask Chatbot
+    </a>
+
+    <!-- Feature highlight cards -->
+    <div class="cards">
+      <div class="card" role="button" tabindex="0" id="card-notes" style="cursor:pointer;">
+        <div class="card-icon">📒</div>
+        <h3>Smart Notes</h3>
+        <p>Access curated study notes organised by subject and topic.</p>
+      </div>
+      <div class="card" role="button" tabindex="0" id="card-guidance" style="cursor:pointer;">
+        <div class="card-icon">🧭</div>
+        <h3>Guidance</h3>
+        <p>Get expert advice on exams, careers, and academic planning.</p>
+      </div>
+      <div class="card" role="button" tabindex="0" id="card-chatbot" style="cursor:pointer;">
+        <div class="card-icon">🤖</div>
+        <h3>AI Chatbot</h3>
+        <p>Ask questions anytime and get instant, helpful answers.</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- ── Notes Section ── -->
+  <section id="notes">
+    <div class="section">
+      <h2 class="section-title">📚 Study Notes</h2>
+      <p class="section-sub">Browse notes by subject. More topics coming soon.</p>
+      <div class="notes-grid">
+        <div class="note-card" role="button" tabindex="0" data-subject="dsa" style="cursor:pointer;">
+          <div class="note-icon">🧮</div>
+          <span class="note-tag tag-dsa">DSA</span>
+          <h3>Data Structures &amp; Algorithms</h3>
+          <p>Arrays, linked lists, trees, graphs, sorting, searching, and dynamic programming essentials.</p>
+        </div>
+        <div class="note-card" role="button" tabindex="0" data-subject="net" style="cursor:pointer;">
+          <div class="note-icon">🌐</div>
+          <span class="note-tag tag-net">Networking</span>
+          <h3>Computer Networks</h3>
+          <p>OSI model, TCP/IP, DNS, HTTP, subnetting, and network security fundamentals.</p>
+        </div>
+        <div class="note-card" role="button" tabindex="0" data-subject="dbms" style="cursor:pointer;">
+          <div class="note-icon">🗄️</div>
+          <span class="note-tag tag-dbms">DBMS</span>
+          <h3>Database Management</h3>
+          <p>ER diagrams, normalization, SQL queries, transactions, and indexing explained simply.</p>
+        </div>
+        <div class="note-card" role="button" tabindex="0" data-subject="os" style="cursor:pointer;">
+          <div class="note-icon">💻</div>
+          <span class="note-tag tag-os">OS</span>
+          <h3>Operating Systems</h3>
+          <p>Processes, threads, memory management, scheduling, deadlocks, and file systems.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Contact Section ── -->
+  <section id="contact">
+    <div class="section">
+      <h2 class="section-title">✉️ Contact Us</h2>
+      <p class="section-sub">Have a question or suggestion? We'd love to hear from you.</p>
+      <div class="contact-wrap">
+        <form id="contact-form" onsubmit="handleSubmit(event)">
+          <div class="form-group">
+            <label for="name">Your Name</label>
+            <input type="text" id="name" name="name" placeholder="e.g. Rahul Sharma" required />
+          </div>
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" placeholder="e.g. rahul@email.com" required />
+          </div>
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="4" placeholder="Write your message here..." required></textarea>
+          </div>
+          <button type="submit" class="btn-submit" id="submit-btn">🚀 Send Message</button>
+        </form>
+        <!-- Success Banner -->
+        <div id="form-success" style="display:none; margin-top:1.2rem; background:rgba(34,197,94,0.12); border:1px solid rgba(34,197,94,0.35); border-radius:12px; padding:1rem 1.2rem; text-align:center; color:#4ade80; font-weight:600; font-size:0.92rem;">
+          ✅ Your message was sent successfully! We'll get back to you soon.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Footer ── -->
+  <footer id="footer">
+    <p>© 2026 Student Help &nbsp;·&nbsp; <a href="#top" style="color:var(--accent-2);text-decoration:none;">Back to top ↑</a></p>
+  </footer>
+
+  <!-- ── Floating Chatbot ── -->
+  <button class="chat-fab" id="chat-fab" aria-label="Open Chatbot">💬</button>
+
+  <div class="chat-window" id="chat-window" role="dialog" aria-label="Chatbot">
+    <div class="chat-header">
+      <span>🤖 Student Chatbot</span>
+      <button class="chat-close" id="chat-close" aria-label="Close">✕</button>
+    </div>
+    <div class="chat-body" id="chat-body">
+      <div class="chat-msg">👋 Hi! I'm your Student Help assistant. Ask me anything about your studies!</div>
+    </div>
+    <div class="chat-input-row">
+      <input type="text" id="chat-input" placeholder="Type your question..." />
+      <button class="chat-send" id="chat-send" aria-label="Send">➤</button>
+    </div>
+  </div>
+
+
+  <!-- ── Notes Detail Modal ── -->
+  <div id="notes-modal" role="dialog" aria-modal="true" aria-label="Notes Detail" style="
+    display:none; position:fixed; inset:0; z-index:2000;
+    background:rgba(10,11,18,0.85); backdrop-filter:blur(6px);
+    align-items:center; justify-content:center; padding:1rem;">
+    <div id="modal-box" style="
+      background:var(--surface); border:1px solid var(--border);
+      border-radius:20px; max-width:600px; width:100%; max-height:85vh;
+      overflow-y:auto; padding:2rem 2.2rem; position:relative;">
+      <button id="modal-close" aria-label="Close modal" style="
+        position:absolute; top:1rem; right:1rem;
+        background:rgba(255,255,255,0.06); border:1px solid var(--border);
+        color:var(--text); border-radius:8px; width:32px; height:32px;
+        font-size:1rem; cursor:pointer; display:grid; place-items:center;
+        transition:background 0.2s;">✕</button>
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <script>
+    /* ──────────────── Utility ──────────────── */
+    function scrollTo(id) {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    /* ──────────────── Nav: Home ──────────────── */
+    document.getElementById('nav-home-btn').addEventListener('click', e => {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    /* ──────────────── Hero feature cards ──────────────── */
+    document.getElementById('card-notes').addEventListener('click', () => scrollTo('notes'));
+    document.getElementById('card-notes').addEventListener('keydown', e => { if (e.key==='Enter') scrollTo('notes'); });
+    document.getElementById('card-guidance').addEventListener('click', () => scrollTo('contact'));
+    document.getElementById('card-guidance').addEventListener('keydown', e => { if (e.key==='Enter') scrollTo('contact'); });
+    document.getElementById('card-chatbot').addEventListener('click', () => openChat());
+    document.getElementById('card-chatbot').addEventListener('keydown', e => { if (e.key==='Enter') openChat(); });
+
+    /* ──────────────── Notes modal data ──────────────── */
+    const noteData = {
+      dsa: {
+        icon: '🧮', tag: 'DSA', tagClass: 'tag-dsa',
+        title: 'Data Structures & Algorithms',
+        topics: [
+          { name: 'Arrays & Strings', desc: 'Linear data structures, two-pointer technique, sliding window, prefix sums.' },
+          { name: 'Linked Lists', desc: 'Singly, doubly, circular lists; reversal, cycle detection, merge operations.' },
+          { name: 'Stacks & Queues', desc: 'LIFO/FIFO principles, monotonic stacks, deque, implementation tricks.' },
+          { name: 'Trees & Graphs', desc: 'Binary trees, BST, AVL, DFS, BFS, shortest path, topological sort.' },
+          { name: 'Sorting & Searching', desc: 'Bubble, merge, quick, heap sort; binary search and its variations.' },
+          { name: 'Dynamic Programming', desc: '0/1 knapsack, LCS, LIS, matrix chain multiplication, memoization.' },
+        ]
+      },
+      net: {
+        icon: '🌐', tag: 'Networking', tagClass: 'tag-net',
+        title: 'Computer Networks',
+        topics: [
+          { name: 'OSI Model', desc: 'All 7 layers explained: Physical, Data Link, Network, Transport, Session, Presentation, Application.' },
+          { name: 'TCP/IP Suite', desc: 'Connection establishment (3-way handshake), reliable delivery, flow control.' },
+          { name: 'IP Addressing & Subnetting', desc: 'IPv4, IPv6, CIDR notation, subnet masks, VLSM.' },
+          { name: 'DNS & HTTP', desc: 'Domain resolution, HTTP methods (GET/POST/PUT/DELETE), status codes, REST basics.' },
+          { name: 'Routing Protocols', desc: 'RIP, OSPF, BGP — distance vector vs link state routing.' },
+          { name: 'Network Security', desc: 'Firewalls, SSL/TLS, encryption, VPN, common attack types.' },
+        ]
+      },
+      dbms: {
+        icon: '🗄️', tag: 'DBMS', tagClass: 'tag-dbms',
+        title: 'Database Management Systems',
+        topics: [
+          { name: 'ER Diagrams', desc: 'Entities, attributes, relationships, cardinality, and ER-to-relational mapping.' },
+          { name: 'Normalization', desc: '1NF, 2NF, 3NF, BCNF — eliminating redundancy and anomalies.' },
+          { name: 'SQL Queries', desc: 'SELECT, JOIN (inner/outer/cross), GROUP BY, HAVING, subqueries, views.' },
+          { name: 'Transactions & ACID', desc: 'Atomicity, Consistency, Isolation, Durability; commit and rollback.' },
+          { name: 'Indexing', desc: 'B-tree, hash indexing, clustered vs non-clustered, query optimization.' },
+          { name: 'NoSQL Basics', desc: 'Document, key-value, column, graph databases; when to use NoSQL vs SQL.' },
+        ]
+      },
+      os: {
+        icon: '💻', tag: 'OS', tagClass: 'tag-os',
+        title: 'Operating Systems',
+        topics: [
+          { name: 'Processes & Threads', desc: 'PCB, process states, context switching, multithreading, concurrency.' },
+          { name: 'CPU Scheduling', desc: 'FCFS, SJF, Round Robin, Priority, MLFQ — preemptive vs non-preemptive.' },
+          { name: 'Memory Management', desc: 'Paging, segmentation, virtual memory, page replacement (LRU, FIFO, Optimal).' },
+          { name: 'Deadlocks', desc: 'Conditions (mutual exclusion, hold & wait, no preemption, circular wait), detection, prevention.' },
+          { name: 'File Systems', desc: 'FAT, NTFS, ext4; directory structure, file allocation methods, i-nodes.' },
+          { name: 'I/O & Synchronization', desc: 'Semaphores, mutex, monitors, producer-consumer, readers-writers problem.' },
+        ]
+      }
+    };
+
+    /* ──────────────── Modal open/close ──────────────── */
+    const modal    = document.getElementById('notes-modal');
+    const modalBox = document.getElementById('modal-box');
+    const modalContent = document.getElementById('modal-content');
+
+    function openModal(subject) {
+      const d = noteData[subject];
+      modalContent.innerHTML = `
+        <div style="margin-bottom:1.4rem;">
+          <span style="font-size:2.4rem;">${d.icon}</span>
+          <span class="note-tag ${d.tagClass}" style="margin-left:0.6rem;vertical-align:middle;">${d.tag}</span>
+        </div>
+        <h2 style="font-size:1.3rem;font-weight:800;margin-bottom:0.4rem;letter-spacing:-0.02em;">${d.title}</h2>
+        <p style="color:var(--muted);font-size:0.85rem;margin-bottom:1.6rem;">Click any topic to explore it in detail. More content coming soon.</p>
+        <div style="display:flex;flex-direction:column;gap:0.8rem;">
+          ${d.topics.map(t => `
+            <div style="background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:1rem 1.2rem;transition:border-color 0.2s;" 
+                 onmouseover="this.style.borderColor='rgba(108,99,255,0.5)'" 
+                 onmouseout="this.style.borderColor='var(--border)'">
+              <div style="font-weight:700;font-size:0.92rem;margin-bottom:0.3rem;">📌 ${t.name}</div>
+              <div style="color:var(--muted);font-size:0.82rem;line-height:1.6;">${t.desc}</div>
+            </div>`).join('')}
+        </div>`;
+      modal.style.display = 'flex';
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      modal.style.display = 'none';
+      document.body.style.overflow = '';
+    }
+
+    document.getElementById('modal-close').addEventListener('click', closeModal);
+    modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+    // Attach click to all note cards
+    document.querySelectorAll('.note-card[data-subject]').forEach(card => {
+      card.addEventListener('click', () => openModal(card.dataset.subject));
+      card.addEventListener('keydown', e => { if (e.key === 'Enter') openModal(card.dataset.subject); });
+    });
+
+    /* ──────────────── Chatbot Toggle ──────────────── */
+    const fab    = document.getElementById('chat-fab');
+    const win    = document.getElementById('chat-window');
+    const cclose = document.getElementById('chat-close');
+    const navBtn = document.getElementById('nav-chatbot-btn');
+
+    function openChat()  { win.classList.add('open'); }
+    function closeChat() { win.classList.remove('open'); }
+
+    fab.addEventListener('click', () => win.classList.toggle('open'));
+    cclose.addEventListener('click', closeChat);
+    navBtn.addEventListener('click', e => { e.preventDefault(); openChat(); });
+    document.getElementById('ask-chatbot-btn').addEventListener('click', e => { e.preventDefault(); openChat(); });
+
+    /* ──────────────── Chatbot replies ──────────────── */
+    const send  = document.getElementById('chat-send');
+    const cinput = document.getElementById('chat-input');
+    const cbody  = document.getElementById('chat-body');
+
+    const replies = [
+      'Great question! Try checking the Notes section for detailed explanations.',
+      'I recommend reviewing the DSA notes for algorithm-related topics.',
+      'For exam prep, focus on core concepts first, then practice problems.',
+      'The DBMS section covers SQL, normalization and transactions in detail.',
+      'For networking queries, the OSI model is a great starting point.',
+      '🔧 Full AI integration coming soon! For now, check the Notes section.',
+    ];
+    let replyIdx = 0;
+
+    function addMsg(text, isUser = false) {
+      const d = document.createElement('div');
+      d.className = 'chat-msg';
+      d.style.cssText = isUser
+        ? 'background:rgba(108,99,255,0.25);border-color:rgba(108,99,255,0.4);text-align:right;'
+        : '';
+      d.textContent = text;
+      cbody.appendChild(d);
+      cbody.scrollTop = cbody.scrollHeight;
+    }
+
+    function sendMsg() {
+      const val = cinput.value.trim();
+      if (!val) return;
+      addMsg(val, true);
+      cinput.value = '';
+      setTimeout(() => {
+        addMsg('🤖 ' + replies[replyIdx % replies.length]);
+        replyIdx++;
+      }, 650);
+    }
+
+    send.addEventListener('click', sendMsg);
+    cinput.addEventListener('keydown', e => { if (e.key === 'Enter') sendMsg(); });
+
+    /* ──────────────── Contact Form ──────────────── */
+    document.getElementById('contact-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const btn     = document.getElementById('submit-btn');
+      const success = document.getElementById('form-success');
+      btn.textContent = '⏳ Sending…';
+      btn.disabled = true;
+      setTimeout(() => {
+        this.reset();
+        btn.style.display = 'none';
+        success.style.display = 'block';
+        setTimeout(() => {
+          success.style.display = 'none';
+          btn.style.display = 'block';
+          btn.textContent = '🚀 Send Message';
+          btn.disabled = false;
+        }, 4000);
+      }, 1000);
+    });
+  </script>
+
+</body>
+</html>
